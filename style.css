@@ -1574,9 +1574,33 @@ svg {
         font-size: 3rem;
     }
 
-    /* The floating badges are too big for the small photo */
+    /* Smaller floating badges to suit the smaller photo */
     .float-badge {
-        display: none;
+        gap: 5px;
+        padding: 5px 10px;
+        font-size: 0.66rem;
+        box-shadow: 0 6px 16px rgba(15, 58, 78, 0.12);
+    }
+
+    .float-badge svg {
+        width: 13px;
+        height: 13px;
+    }
+
+    .badge-dot {
+        width: 6px;
+        height: 6px;
+        box-shadow: 0 0 0 3px var(--sea-light);
+    }
+
+    .float-badge--top {
+        top: 10%;
+        left: -24px;
+    }
+
+    .float-badge--bottom {
+        bottom: -10px;
+        right: -10px;
     }
 
     .hero-deco--glow {
