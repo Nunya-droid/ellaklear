@@ -1361,24 +1361,32 @@ svg {
         padding: 90px 0;
     }
 
+    /* Hero keeps text and photo side by side, just smaller */
     .hero {
+        min-height: auto;
         padding: 130px 0 150px;
     }
 
     .hero-grid {
-        grid-template-columns: 1fr;
-        text-align: center;
-        gap: 70px;
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 40px;
     }
 
-    .hero-title,
-    .hero-intro {
-        margin-left: auto;
-        margin-right: auto;
+    .hero-visual {
+        width: 250px;
+        height: 320px;
     }
 
-    .hero-buttons {
-        justify-content: center;
+    .initials {
+        font-size: 5rem;
+    }
+
+    .float-badge--top {
+        left: -40px;
+    }
+
+    .float-badge--bottom {
+        right: 0;
     }
 
     .about-grid {
@@ -1504,26 +1512,72 @@ svg {
         right: -140px;
     }
 
+    /* PHONE HERO: name on the left, photo on the right.
+       "display: contents" lets the text pieces sit directly in the
+       grid, so the name can share a row with the photo while the
+       longer text and buttons use the full width underneath. */
+    .hero {
+        padding: 104px 0 90px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+            "eyebrow photo"
+            "name    photo"
+            "title   title"
+            "typed   typed"
+            "intro   intro"
+            "buttons buttons";
+        column-gap: 18px;
+        row-gap: 0;
+        align-items: start;
+    }
+
+    .hero-text {
+        display: contents;
+    }
+
+    .eyebrow      { grid-area: eyebrow; font-size: 1.1rem; margin-bottom: 4px; align-self: end; }
+    .hero-name    { grid-area: name; font-size: 1.85rem; margin-bottom: 0; }
+    .hero-title   { grid-area: title; font-size: 1rem; margin: 26px 0 12px; }
+    .hero-typed   { grid-area: typed; font-size: 0.95rem; margin-bottom: 14px; }
+    .hero-intro   { grid-area: intro; font-size: 0.95rem; margin-bottom: 26px; }
+    .hero-buttons { grid-area: buttons; gap: 12px; }
+
+    .typed-text {
+        font-size: 1.05rem;
+    }
+
     .hero-visual {
-        width: 260px;
-        height: 330px;
+        grid-area: photo;
+        width: 128px;
+        height: 164px;
+        margin-right: 10px;
+    }
+
+    .profile-frame {
+        border-width: 4px;
+    }
+
+    .profile-backdrop {
+        transform: translate(10px, 10px);
     }
 
     .initials {
-        font-size: 5rem;
+        font-size: 3rem;
     }
 
+    /* The floating badges are too big for the small photo */
     .float-badge {
-        font-size: 0.8rem;
-        padding: 10px 16px;
+        display: none;
     }
 
-    .float-badge--top {
-        left: -30px;
-    }
-
-    .float-badge--bottom {
-        right: -30px;
+    .hero-deco--glow {
+        width: 260px;
+        height: 260px;
+        right: -40px;
+        top: 70px;
     }
 
     .wave {
@@ -1571,8 +1625,11 @@ svg {
         padding: 72px 0;
     }
 
+    /* The two hero buttons share one row */
     .hero-buttons .btn {
-        width: 100%;
+        flex: 1;
+        padding: 13px 14px;
+        font-size: 0.92rem;
     }
 
     .about-facts {
@@ -1597,13 +1654,5 @@ svg {
 
     .interest-card {
         flex-basis: 100%;
-    }
-
-    .float-badge--top {
-        left: -16px;
-    }
-
-    .float-badge--bottom {
-        right: -16px;
     }
 }
