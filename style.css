@@ -1,0 +1,1609 @@
+/* =========================================================
+   PORTFOLIO STYLESHEET
+   Gyamfi Emmanuella Afriyie | Sea Blue Theme
+   ---------------------------------------------------------
+   Contents:
+   1.  Colour palette & variables
+   2.  Reset & base styles
+   3.  Reusable pieces (container, buttons, headings, icons)
+   4.  Navigation bar
+   5.  Hero section
+   6.  About section
+   7.  Skills section
+   8.  Education section
+   9.  Interests section
+   10. Contact section
+   11. Footer
+   12. Animations & scroll-reveal (used by script.js)
+   13. Responsive design (tablet & mobile)
+   ========================================================= */
+
+
+/* =========================================================
+   1. COLOUR PALETTE & VARIABLES
+   Change a colour here and it updates across the whole site.
+   ========================================================= */
+:root {
+    /* Sea blue family */
+    --sea:         #2B8DB8;   /* main sea blue */
+    --sea-deep:    #1A6A8E;   /* darker, for hover states */
+    --sea-dark:    #0F3A4E;   /* deep ocean, for headings & footer */
+    --sea-soft:    #9FD2E6;   /* soft tint, for borders & accents */
+    --sea-light:   #D6EDF6;   /* very light tint */
+    --sea-mist:    #EEF7FB;   /* section background */
+
+    /* Neutrals & accents */
+    --pearl:       #FCFBF8;   /* warm off-white background */
+    --white:       #FFFFFF;
+    --sand:        #F4EEE6;   /* warm neutral accent */
+    --blush:       #EBC3BC;   /* soft feminine accent, used sparingly */
+
+    /* Text */
+    --text:        #3E525C;
+    --text-muted:  #6F8590;
+
+    /* Fonts */
+    --font-heading: "Playfair Display", Georgia, serif;
+    --font-body:    "DM Sans", "Segoe UI", sans-serif;
+
+    /* Shapes & shadows */
+    --radius-sm:   12px;
+    --radius:      20px;
+    --radius-lg:   32px;
+    --shadow-sm:   0 4px 14px rgba(15, 58, 78, 0.06);
+    --shadow:      0 14px 40px rgba(15, 58, 78, 0.09);
+    --shadow-lg:   0 24px 60px rgba(15, 58, 78, 0.14);
+
+    --transition:  0.35s ease;
+}
+
+
+/* =========================================================
+   2. RESET & BASE STYLES
+   ========================================================= */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;      /* smooth scrolling between sections */
+    scroll-padding-top: 80px;     /* stops the fixed navbar covering section titles */
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text);
+    background-color: var(--pearl);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--sea-dark);
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+/* Soft sea-blue text selection */
+::selection {
+    background: var(--sea-light);
+    color: var(--sea-dark);
+}
+
+
+/* =========================================================
+   3. REUSABLE PIECES
+   ========================================================= */
+
+/* Centres content and limits its width */
+.container {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* Standard vertical spacing for every section */
+.section {
+    padding: 110px 0;
+    position: relative;
+}
+
+/* Section heading group */
+.section-header {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 60px;
+}
+
+.section-tag {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--sea);
+    margin-bottom: 12px;
+}
+
+.section-title {
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin-bottom: 16px;
+}
+
+/* Italic accent words inside titles */
+.section-title em,
+.hero-name em {
+    font-style: italic;
+    color: var(--sea);
+}
+
+.section-subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 15px 32px;
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: transform var(--transition), box-shadow var(--transition),
+                background-color var(--transition), color var(--transition);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--sea) 0%, var(--sea-deep) 100%);
+    color: var(--white);
+    box-shadow: 0 10px 24px rgba(43, 141, 184, 0.28);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(43, 141, 184, 0.36);
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--sea-dark);
+    border-color: var(--sea-soft);
+}
+
+.btn-outline:hover {
+    background: var(--white);
+    border-color: var(--sea);
+    color: var(--sea-deep);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+/* ---------- Line icons (all SVG icons share this look) ---------- */
+svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* Round soft-blue circle that holds an icon */
+.icon-circle {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--sea-mist);
+    color: var(--sea);
+    transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.icon-circle svg {
+    width: 26px;
+    height: 26px;
+}
+
+.icon-circle--sm {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+}
+
+.icon-circle--sm svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* =========================================================
+   4. NAVIGATION BAR
+   ========================================================= */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(252, 251, 248, 0.82);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(43, 141, 184, 0.1);
+    transition: box-shadow var(--transition), background-color var(--transition);
+}
+
+/* Added by script.js once the page is scrolled */
+.header.scrolled {
+    background: rgba(252, 251, 248, 0.95);
+    box-shadow: 0 6px 24px rgba(15, 58, 78, 0.08);
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+}
+
+/* Logo */
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.6rem;
+    font-weight: 600;
+    font-style: italic;
+    color: var(--sea-dark);
+}
+
+.logo span {
+    color: var(--sea);
+}
+
+/* Menu links */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 36px;
+}
+
+.nav-links a {
+    position: relative;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text);
+    transition: color var(--transition);
+}
+
+/* Animated underline on hover */
+.nav-links a:not(.nav-cta)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1.5px;
+    background: var(--sea);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--sea);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Link of the section currently on screen (set by script.js) */
+.nav-links a.active {
+    color: var(--sea);
+}
+
+.nav-links .nav-cta.active {
+    background: var(--sea);
+    border-color: var(--sea);
+    color: var(--white);
+}
+
+/* "Contact" link styled as a small pill button */
+.nav-cta {
+    padding: 9px 22px;
+    border-radius: 999px;
+    border: 1.5px solid var(--sea-soft);
+    transition: background-color var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.nav-links .nav-cta:hover {
+    background: var(--sea);
+    border-color: var(--sea);
+    color: var(--white);
+}
+
+/* Hamburger menu: hidden on desktop */
+.nav-toggle {
+    display: none;
+}
+
+.nav-toggle-label {
+    display: none;
+}
+
+
+/* =========================================================
+   5. HERO SECTION
+   ========================================================= */
+.hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 0 160px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 85% 20%, rgba(159, 210, 230, 0.45) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 90%, rgba(235, 195, 188, 0.25) 0%, transparent 50%),
+        linear-gradient(180deg, var(--sea-mist) 0%, var(--pearl) 100%);
+}
+
+/* ---------- Decorative shapes ---------- */
+.hero-deco {
+    position: absolute;
+    pointer-events: none;
+}
+
+/* Large thin outlined ring */
+.hero-deco--ring {
+    width: 620px;
+    height: 620px;
+    top: -180px;
+    right: -160px;
+    border-radius: 50%;
+    border: 1px solid rgba(43, 141, 184, 0.18);
+    box-shadow: 0 0 0 60px rgba(43, 141, 184, 0.03),
+                0 0 0 120px rgba(43, 141, 184, 0.02);
+}
+
+/* Soft glow behind the profile picture */
+.hero-deco--glow {
+    width: 420px;
+    height: 420px;
+    right: 12%;
+    top: 30%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(43, 141, 184, 0.16) 0%, transparent 70%);
+    filter: blur(10px);
+}
+
+/* ---------- Layout ---------- */
+.hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 60px;
+}
+
+/* ---------- Text ---------- */
+.eyebrow {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.35rem;
+    color: var(--sea);
+    margin-bottom: 8px;
+    animation: fadeUp 0.9s ease both;
+}
+
+.hero-name {
+    font-size: clamp(2.5rem, 5.5vw, 3.9rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 20px;
+    animation: fadeUp 0.9s 0.1s ease both;
+}
+
+.hero-title {
+    font-family: var(--font-body);
+    font-size: clamp(1.05rem, 2vw, 1.25rem);
+    font-weight: 500;
+    color: var(--sea-deep);
+    margin-bottom: 20px;
+    max-width: 520px;
+    animation: fadeUp 0.9s 0.2s ease both;
+}
+
+.hero-intro {
+    max-width: 520px;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 38px;
+    animation: fadeUp 0.9s 0.3s ease both;
+}
+
+/* Typing effect line (words are typed by script.js) */
+.hero-typed {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--sea-dark);
+    margin-bottom: 18px;
+    animation: fadeUp 0.9s 0.25s ease both;
+}
+
+.typed-text {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--sea);
+}
+
+/* Blinking cursor after the typed word */
+.typed-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1.15em;
+    margin-left: 3px;
+    vertical-align: -0.2em;
+    background: var(--sea);
+    animation: blink 1s step-end infinite;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    animation: fadeUp 0.9s 0.4s ease both;
+}
+
+/* ---------- Profile picture (arch shape) ---------- */
+.hero-visual {
+    position: relative;
+    justify-self: center;
+    width: 340px;
+    height: 430px;
+    animation: fadeIn 1.2s 0.3s ease both;
+}
+
+/* Outlined arch behind the photo */
+.profile-backdrop {
+    position: absolute;
+    inset: 0;
+    transform: translate(20px, 20px);
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    border: 1.5px solid var(--sea-soft);
+}
+
+.profile-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.45) 0%, transparent 45%),
+        linear-gradient(160deg, var(--sea-soft) 0%, var(--sea) 60%, var(--sea-deep) 100%);
+    box-shadow: var(--shadow-lg);
+    border: 8px solid var(--white);
+}
+
+/* Photo fills the arch when added */
+.profile-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Initials placeholder */
+.initials {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 6.5rem;
+    color: rgba(255, 255, 255, 0.92);
+    letter-spacing: 0.02em;
+}
+
+/* Floating badges */
+.float-badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    background: var(--white);
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--sea-dark);
+    white-space: nowrap;
+    animation: float 6s ease-in-out infinite;
+}
+
+.float-badge svg {
+    width: 20px;
+    height: 20px;
+    color: var(--sea);
+}
+
+.float-badge--top {
+    top: 18%;
+    left: -60px;
+}
+
+.float-badge--bottom {
+    bottom: 12%;
+    right: -50px;
+    animation-delay: -3s;
+}
+
+.badge-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--sea);
+    box-shadow: 0 0 0 4px var(--sea-light);
+}
+
+/* Wave divider at bottom of hero */
+.wave {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 110px;
+}
+
+.wave path {
+    fill: var(--pearl);
+    stroke: none;
+}
+
+
+/* =========================================================
+   6. ABOUT SECTION
+   ========================================================= */
+.about {
+    background: var(--pearl);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 70px;
+    align-items: center;
+}
+
+/* Quote card */
+.about-card {
+    position: relative;
+    padding: 56px 44px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(150deg, var(--sea-dark) 0%, var(--sea-deep) 100%);
+    color: var(--white);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+}
+
+/* Soft circle decoration inside the quote card */
+.about-card::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: -70px;
+    bottom: -70px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 30px rgba(255, 255, 255, 0.03);
+}
+
+.quote-mark {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 5rem;
+    line-height: 0.6;
+    color: var(--sea-soft);
+    margin-bottom: 16px;
+}
+
+.about-quote {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.55rem;
+    line-height: 1.5;
+    margin-bottom: 24px;
+}
+
+.about-sign {
+    color: var(--sea-soft);
+    font-weight: 500;
+}
+
+/* Bio text */
+.about-text p {
+    margin-bottom: 18px;
+}
+
+.about-text strong {
+    color: var(--sea-dark);
+    font-weight: 600;
+}
+
+.about-text .section-title {
+    margin-bottom: 24px;
+}
+
+/* Quick facts */
+.about-facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-top: 32px;
+}
+
+.about-facts li {
+    padding: 16px 20px;
+    background: var(--white);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--sea-light);
+    font-weight: 500;
+    color: var(--sea-dark);
+    line-height: 1.4;
+}
+
+.about-facts span {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+}
+
+
+/* =========================================================
+   7. SKILLS SECTION
+   ========================================================= */
+.skills {
+    background: var(--sea-mist);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.skill-card {
+    padding: 36px 32px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid transparent;
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+    border-color: var(--sea-light);
+}
+
+/* Icon turns solid sea blue when the card is hovered */
+.skill-card:hover .icon-circle {
+    background: var(--sea);
+    color: var(--white);
+    transform: rotate(-6deg);
+}
+
+.skill-card h3 {
+    font-size: 1.35rem;
+    margin: 22px 0 8px;
+}
+
+.skill-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 24px;
+}
+
+/* Progress bar */
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--sea-dark);
+    margin-bottom: 8px;
+}
+
+.progress-label span:first-child {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.progress-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--sea-light);
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: var(--level);       /* set per card in the HTML */
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--sea-soft), var(--sea));
+    transform-origin: left;
+}
+
+
+/* =========================================================
+   8. EDUCATION SECTION
+   ========================================================= */
+.education {
+    background: var(--pearl);
+}
+
+.education-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 50px;
+    align-items: start;
+}
+
+/* Vertical timeline */
+.timeline {
+    position: relative;
+    padding-left: 40px;
+}
+
+/* The vertical line */
+.timeline::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--sea) 0%, var(--sea-light) 100%);
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+/* Circle on the line */
+.timeline-dot {
+    position: absolute;
+    left: -40px;
+    top: 30px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 2px solid var(--sea-soft);
+}
+
+.timeline-item--current .timeline-dot {
+    background: var(--sea);
+    border-color: var(--sea);
+    box-shadow: 0 0 0 6px var(--sea-light);
+}
+
+.timeline-card {
+    padding: 30px 32px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.timeline-card:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow);
+}
+
+.timeline-card h3 {
+    font-size: 1.3rem;
+    margin: 14px 0 4px;
+}
+
+.timeline-place {
+    color: var(--sea);
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+}
+
+.timeline-card p:last-child {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* Small status chip */
+.chip {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    background: var(--sand);
+    color: var(--text-muted);
+}
+
+.chip--active {
+    background: var(--sea-light);
+    color: var(--sea-deep);
+}
+
+/* Detail card */
+.edu-card {
+    position: sticky;
+    top: 110px;
+    padding: 40px 34px;
+    border-radius: var(--radius-lg);
+    background: linear-gradient(160deg, var(--white) 0%, var(--sea-mist) 100%);
+    border: 1px solid var(--sea-light);
+    box-shadow: var(--shadow);
+}
+
+.edu-card-icon {
+    width: 64px;
+    height: 64px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--sea), var(--sea-deep));
+    color: var(--white);
+    margin-bottom: 22px;
+    box-shadow: 0 10px 24px rgba(43, 141, 184, 0.3);
+}
+
+.edu-card-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.edu-card h3 {
+    font-size: 1.35rem;
+    margin-bottom: 24px;
+}
+
+.edu-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px dashed var(--sea-soft);
+}
+
+.edu-details div:last-child {
+    border-bottom: none;
+}
+
+.edu-details dt {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.edu-details dd {
+    color: var(--sea-dark);
+    font-weight: 600;
+    text-align: right;
+}
+
+
+/* =========================================================
+   9. INTERESTS SECTION
+   ========================================================= */
+.interests {
+    background: var(--sea-mist);
+}
+
+.interests-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.interest-card {
+    flex: 1 1 190px;
+    max-width: 210px;
+    padding: 34px 24px;
+    text-align: center;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+    overflow: hidden;
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+/* Thin sea-blue line that slides in at the top on hover */
+.interest-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sea-soft), var(--sea), var(--blush));
+    transform: scaleX(0);
+    transition: transform var(--transition);
+}
+
+.interest-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+}
+
+.interest-card:hover::before {
+    transform: scaleX(1);
+}
+
+.interest-card svg {
+    width: 40px;
+    height: 40px;
+    color: var(--sea);
+    margin-bottom: 18px;
+    stroke-width: 1.3;
+}
+
+.interest-card h3 {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.interest-card p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+
+/* =========================================================
+   10. CONTACT SECTION
+   ========================================================= */
+.contact {
+    background: var(--pearl);
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 24px;
+    background: var(--white);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.contact-item:hover {
+    transform: translateX(6px);
+    box-shadow: var(--shadow);
+}
+
+.contact-item h3 {
+    font-family: var(--font-body);
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+}
+
+.contact-item a,
+.contact-item p {
+    color: var(--sea-dark);
+    font-weight: 600;
+    word-break: break-word;
+    transition: color var(--transition);
+}
+
+.contact-item a:hover {
+    color: var(--sea);
+}
+
+/* Form */
+.contact-form {
+    padding: 44px;
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--sea);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--sea-dark);
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    font-family: var(--font-body);
+    font-size: 0.98rem;
+    color: var(--text);
+    background: var(--sea-mist);
+    border: 1.5px solid transparent;
+    border-radius: var(--radius-sm);
+    outline: none;
+    resize: vertical;
+    transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #9AADB6;
+}
+
+/* Highlight the field the user is typing in */
+.form-group input:focus,
+.form-group textarea:focus {
+    background: var(--white);
+    border-color: var(--sea);
+    box-shadow: 0 0 0 4px var(--sea-light);
+}
+
+/* Form validation (classes are added by script.js) */
+.form-group.has-error input,
+.form-group.has-error textarea {
+    border-color: #D98A80;
+    background: #FFF7F5;
+}
+
+.error-message {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #C0574C;
+}
+
+/* Character counter under the message box */
+.char-count {
+    float: right;
+    margin-top: 6px;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+/* Message shown after the form is sent */
+.form-status {
+    display: none;
+    margin-top: 18px;
+    padding: 14px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--sea-mist);
+    border: 1px solid var(--sea-light);
+    color: var(--sea-deep);
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.form-status.show {
+    display: block;
+    animation: fadeUp 0.5s ease both;
+}
+
+
+/* ---------- Back-to-top button (shown by script.js) ---------- */
+.back-to-top {
+    position: fixed;
+    right: 26px;
+    bottom: 26px;
+    z-index: 90;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--sea), var(--sea-deep));
+    color: var(--white);
+    box-shadow: 0 10px 24px rgba(43, 141, 184, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(16px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.back-to-top:hover {
+    transform: translateY(-4px);
+}
+
+.back-to-top svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 2;
+}
+
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+.footer {
+    position: relative;
+    padding: 80px 0 36px;
+    background: linear-gradient(160deg, var(--sea-dark) 0%, #134A63 100%);
+    color: rgba(255, 255, 255, 0.75);
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Thin gradient line at the top of the footer */
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sea-soft), var(--sea), var(--blush));
+}
+
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo--light {
+    color: var(--white);
+    font-size: 2rem;
+    margin-bottom: 6px;
+}
+
+.logo--light span {
+    color: var(--sea-soft);
+}
+
+.footer-name {
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    margin-bottom: 18px;
+}
+
+.footer-phrase {
+    font-family: var(--font-heading);
+    font-style: italic;
+    font-size: 1.15rem;
+    color: var(--sea-soft);
+    max-width: 480px;
+    margin-bottom: 30px;
+}
+
+.socials {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 40px;
+}
+
+.socials a {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+    transition: background-color var(--transition), border-color var(--transition), transform var(--transition);
+}
+
+.socials a:hover {
+    background: var(--sea);
+    border-color: var(--sea);
+    transform: translateY(-4px);
+}
+
+.socials svg {
+    width: 19px;
+    height: 19px;
+}
+
+.copyright {
+    width: 100%;
+    padding-top: 26px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+
+/* =========================================================
+   12. ANIMATIONS
+   ========================================================= */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%      { opacity: 0; }
+}
+
+/* ---------------------------------------------------------
+   Scroll-reveal (works together with script.js)
+   The "js" class is added to <html> by JavaScript, so if
+   JavaScript is turned off, everything simply stays visible.
+   "translate" is used instead of "transform" so the reveal
+   never blocks the hover lift effects on the cards.
+   --------------------------------------------------------- */
+.js .reveal {
+    opacity: 0;
+    translate: 0 32px;
+    transition: opacity 0.8s ease, translate 0.8s ease,
+                transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition-delay: var(--delay, 0s), var(--delay, 0s), 0s, 0s, 0s;
+}
+
+.js .reveal.is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+/* Skill bars start empty and fill when their card appears */
+.js .progress-fill {
+    transform: scaleX(0);
+    transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+}
+
+.js .is-visible .progress-fill {
+    transform: scaleX(1);
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* =========================================================
+   13. RESPONSIVE DESIGN
+   ========================================================= */
+
+/* ---------- Tablet (up to 992px) ---------- */
+@media (max-width: 992px) {
+    .section {
+        padding: 90px 0;
+    }
+
+    .hero {
+        padding: 130px 0 150px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 70px;
+    }
+
+    .hero-title,
+    .hero-intro {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .edu-card {
+        position: static;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- Mobile (up to 768px) ---------- */
+@media (max-width: 768px) {
+
+    /* Show the hamburger icon */
+    .nav-toggle-label {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        cursor: pointer;
+        position: relative;
+        z-index: 2;
+    }
+
+    /* The three lines of the hamburger icon */
+    .nav-toggle-label span,
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        display: block;
+        width: 24px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--sea-dark);
+        position: relative;
+        transition: transform var(--transition), background-color var(--transition);
+    }
+
+    .nav-toggle-label span::before,
+    .nav-toggle-label span::after {
+        content: "";
+        position: absolute;
+        left: 0;
+    }
+
+    .nav-toggle-label span::before { top: -7px; }
+    .nav-toggle-label span::after  { top: 7px; }
+
+    /* Turn the hamburger into an X when open */
+    .nav-toggle:checked + .nav-toggle-label span {
+        background: transparent;
+    }
+
+    .nav-toggle:checked + .nav-toggle-label span::before {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .nav-toggle:checked + .nav-toggle-label span::after {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Dropdown menu panel */
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 6px;
+        padding: 20px 24px 28px;
+        background: var(--pearl);
+        border-bottom: 1px solid var(--sea-light);
+        box-shadow: var(--shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-12px);
+        transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+    }
+
+    .nav-toggle:checked ~ .nav-links {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 10px 0;
+    }
+
+    .nav-links a:not(.nav-cta)::after {
+        display: none;
+    }
+
+    .nav-cta {
+        margin-top: 8px;
+    }
+
+    /* Hero adjustments */
+    .hero-deco--ring {
+        width: 380px;
+        height: 380px;
+        top: -120px;
+        right: -140px;
+    }
+
+    .hero-visual {
+        width: 260px;
+        height: 330px;
+    }
+
+    .initials {
+        font-size: 5rem;
+    }
+
+    .float-badge {
+        font-size: 0.8rem;
+        padding: 10px 16px;
+    }
+
+    .float-badge--top {
+        left: -30px;
+    }
+
+    .float-badge--bottom {
+        right: -30px;
+    }
+
+    .wave {
+        height: 70px;
+    }
+
+    /* Content blocks */
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-card {
+        padding: 44px 32px;
+    }
+
+    .about-quote {
+        font-size: 1.3rem;
+    }
+
+    .contact-form {
+        padding: 32px 24px;
+    }
+
+    .back-to-top {
+        right: 18px;
+        bottom: 18px;
+        width: 44px;
+        height: 44px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .interest-card {
+        max-width: none;
+        flex-basis: calc(50% - 12px);
+    }
+}
+
+/* ---------- Small phones (up to 480px) ---------- */
+@media (max-width: 480px) {
+    .section {
+        padding: 72px 0;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    .about-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .timeline {
+        padding-left: 32px;
+    }
+
+    .timeline-dot {
+        left: -32px;
+    }
+
+    .timeline::before {
+        left: 9px;
+    }
+
+    .timeline-card {
+        padding: 24px;
+    }
+
+    .interest-card {
+        flex-basis: 100%;
+    }
+
+    .float-badge--top {
+        left: -16px;
+    }
+
+    .float-badge--bottom {
+        right: -16px;
+    }
+}

@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- ============================================
+         BASIC PAGE SETUP
+         ============================================ -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal portfolio of Gyamfi Emmanuella Afriyie, Level 200 Information Technology student at the University of Professional Studies, Accra (UPSA).">
+    <title>Gyamfi Emmanuella Afriyie | IT Student Portfolio</title>
+
+    <!-- Google Fonts: Playfair Display (headings) + DM Sans (body text) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+    <!-- Our own stylesheet -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tells the CSS that JavaScript is on (used for the scroll animations).
+         It runs early so the page doesn't flicker while loading. -->
+    <script>document.documentElement.classList.add("js");</script>
+
+    <!-- Our own JavaScript ("defer" waits until the HTML has loaded) -->
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <!-- ============================================
+         1. NAVIGATION BAR
+         The checkbox + label is a CSS-only trick that
+         opens and closes the menu on small screens.
+         ============================================ -->
+    <header class="header">
+        <nav class="nav container">
+            <a href="#home" class="logo">Emmanuella<span>.</span></a>
+
+            <input type="checkbox" id="nav-toggle" class="nav-toggle">
+            <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu">
+                <span></span>
+            </label>
+
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About Me</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#contact" class="nav-cta">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ============================================
+             2. HERO SECTION
+             ============================================ -->
+        <section class="hero" id="home">
+            <!-- Decorative background shapes (purely visual) -->
+            <div class="hero-deco hero-deco--ring" aria-hidden="true"></div>
+            <div class="hero-deco hero-deco--glow" aria-hidden="true"></div>
+
+            <div class="container hero-grid">
+
+                <!-- Left side: text -->
+                <div class="hero-text">
+                    <p class="eyebrow">Hello, I'm</p>
+                    <h1 class="hero-name">Gyamfi Emmanuella <em>Afriyie</em></h1>
+                    <h2 class="hero-title">Information Technology Student &amp; Aspiring Tech Professional</h2>
+
+                    <!-- Typing effect: script.js cycles through the words in data-words -->
+                    <p class="hero-typed">
+                        Passionate about
+                        <span class="typed-text" data-words="web development|creative design|problem solving|digital innovation|learning new skills">web development</span><span class="typed-cursor" aria-hidden="true"></span>
+                    </p>
+                    <p class="hero-intro">
+                        I'm a curious and creative IT student at the University of
+                        Professional Studies, Accra, who loves turning ideas into clean,
+                        thoughtful digital experiences. I'm always learning, always building,
+                        and always looking for ways to grow.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="#about" class="btn btn-primary">Discover More</a>
+                        <a href="#contact" class="btn btn-outline">Contact Me</a>
+                    </div>
+                </div>
+
+                <!-- Right side: profile picture placeholder -->
+                <div class="hero-visual">
+                    <div class="profile-backdrop" aria-hidden="true"></div>
+                    <div class="profile-frame">
+                        <!--
+                            TO ADD YOUR PHOTO:
+                            Replace the <span class="initials"> line below with:
+                            <img src="profile.jpg" alt="Gyamfi Emmanuella Afriyie">
+                            (put profile.jpg in the same folder as this file)
+                        -->
+                        <span class="initials">EA</span>
+                    </div>
+
+                    <!-- Small floating badges -->
+                    <div class="float-badge float-badge--top">
+                        <span class="badge-dot"></span> Level 200 &middot; IT
+                    </div>
+                    <div class="float-badge float-badge--bottom">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        UPSA, Accra
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Wave divider at the bottom of the hero -->
+            <svg class="wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0,64 C240,120 480,0 720,48 C960,96 1200,24 1440,64 L1440,120 L0,120 Z"/>
+            </svg>
+        </section>
+
+
+        <!-- ============================================
+             3. ABOUT ME
+             ============================================ -->
+        <section class="section about" id="about">
+            <div class="container about-grid">
+
+                <!-- Left: quote card -->
+                <div class="about-card reveal">
+                    <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+                    <p class="about-quote">
+                        Technology is my canvas, and every new skill is another colour to paint with.
+                    </p>
+                    <p class="about-sign">&mdash; Emmanuella</p>
+                </div>
+
+                <!-- Right: biography text -->
+                <div class="about-text reveal">
+                    <p class="section-tag">About Me</p>
+                    <h2 class="section-title">A little bit <em>about me</em></h2>
+
+                    <p>
+                        I am currently a <strong>Level 200 Information Technology student</strong>
+                        at the <strong>University of Professional Studies, Accra (UPSA)</strong>.
+                        My journey into tech began with simple curiosity about how websites and
+                        applications work, and it has grown into a genuine passion for building
+                        things that are both useful and beautiful.
+                    </p>
+                    <p>
+                        I enjoy the space where technology meets creativity: designing layouts,
+                        choosing colours, and writing code that brings ideas to life. Beyond the
+                        classroom, I'm committed to personal development, learning new tools, and
+                        becoming a confident, well-rounded tech professional.
+                    </p>
+
+                    <!-- Quick facts list -->
+                    <ul class="about-facts">
+                        <li><span>Name</span> Gyamfi Emmanuella Afriyie</li>
+                        <li><span>Index No.</span> 10341652</li>
+                        <li><span>Programme</span> Information Technology</li>
+                        <li><span>Location</span> Accra, Ghana</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             4. MY SKILLS
+             The bar length is set with --level on each card.
+             ============================================ -->
+        <section class="section skills" id="skills">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <p class="section-tag">My Skills</p>
+                    <h2 class="section-title">What I <em>bring</em> to the table</h2>
+                    <p class="section-subtitle">A growing blend of technical knowledge and people skills.</p>
+                </div>
+
+                <div class="skills-grid">
+
+                    <!-- Skill card: HTML -->
+                    <article class="skill-card reveal" style="--level: 80%;">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3>HTML</h3>
+                        <p>Structuring clean, semantic and accessible web pages.</p>
+                        <div class="progress">
+                            <div class="progress-label"><span>Proficiency</span><span>80%</span></div>
+                            <div class="progress-track"><div class="progress-fill"></div></div>
+                        </div>
+                    </article>
+
+                    <!-- Skill card: CSS -->
+                    <article class="skill-card reveal" style="--level: 75%;">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                        </div>
+                        <h3>CSS</h3>
+                        <p>Styling responsive layouts with colour, spacing and motion.</p>
+                        <div class="progress">
+                            <div class="progress-label"><span>Proficiency</span><span>75%</span></div>
+                            <div class="progress-track"><div class="progress-fill"></div></div>
+                        </div>
+                    </article>
+
+                    <!-- Skill card: Computer Literacy -->
+                    <article class="skill-card reveal" style="--level: 90%;">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3>Computer Literacy</h3>
+                        <p>Confident with operating systems, office tools and the web.</p>
+                        <div class="progress">
+                            <div class="progress-label"><span>Proficiency</span><span>90%</span></div>
+                            <div class="progress-track"><div class="progress-fill"></div></div>
+                        </div>
+                    </article>
+
+                    <!-- Skill card: Problem Solving -->
+                    <article class="skill-card reveal" style="--level: 85%;">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+                        </div>
+                        <h3>Problem Solving</h3>
+                        <p>Breaking challenges into clear, logical, workable steps.</p>
+                        <div class="progress">
+                            <div class="progress-label"><span>Proficiency</span><span>85%</span></div>
+                            <div class="progress-track"><div class="progress-fill"></div></div>
+                        </div>
+                    </article>
+
+                    <!-- Skill card: Communication -->
+                    <article class="skill-card reveal" style="--level: 88%;">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                        </div>
+                        <h3>Communication</h3>
+                        <p>Sharing ideas clearly, listening well and presenting with confidence.</p>
+                        <div class="progress">
+                            <div class="progress-label"><span>Proficiency</span><span>88%</span></div>
+                            <div class="progress-track"><div class="progress-fill"></div></div>
+                        </div>
+                    </article>
+
+                    <!-- Skill card: Teamwork -->
+                    <article class="skill-card reveal" style="--level: 92%;">
+                        <div class="icon-circle">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h3>Teamwork</h3>
+                        <p>Collaborating kindly and reliably to reach shared goals.</p>
+                        <div class="progress">
+                            <div class="progress-label"><span>Proficiency</span><span>92%</span></div>
+                            <div class="progress-track"><div class="progress-fill"></div></div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             5. EDUCATION (timeline + detail card)
+             ============================================ -->
+        <section class="section education" id="education">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <p class="section-tag">Education</p>
+                    <h2 class="section-title">My academic <em>journey</em></h2>
+                </div>
+
+                <div class="education-grid">
+
+                    <!-- Timeline -->
+                    <ol class="timeline">
+                        <li class="timeline-item timeline-item--current reveal">
+                            <span class="timeline-dot" aria-hidden="true"></span>
+                            <div class="timeline-card">
+                                <span class="chip chip--active">In Progress</span>
+                                <h3>Level 200 &middot; Information Technology</h3>
+                                <p class="timeline-place">University of Professional Studies, Accra (UPSA)</p>
+                                <p>
+                                    Deepening my knowledge of web technologies, programming and core
+                                    IT systems, while strengthening my teamwork and professional skills.
+                                </p>
+                            </div>
+                        </li>
+                        <li class="timeline-item reveal">
+                            <span class="timeline-dot" aria-hidden="true"></span>
+                            <div class="timeline-card">
+                                <span class="chip">Completed</span>
+                                <h3>Level 100 &middot; Information Technology</h3>
+                                <p class="timeline-place">University of Professional Studies, Accra (UPSA)</p>
+                                <p>
+                                    Built a strong foundation in computing fundamentals, digital
+                                    literacy and the basics of how information systems work.
+                                </p>
+                            </div>
+                        </li>
+                    </ol>
+
+                    <!-- Detail card -->
+                    <aside class="edu-card reveal">
+                        <div class="edu-card-icon">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        </div>
+                        <h3>University of Professional Studies, Accra</h3>
+                        <dl class="edu-details">
+                            <div><dt>Institution</dt><dd>UPSA</dd></div>
+                            <div><dt>Programme</dt><dd>Information Technology</dd></div>
+                            <div><dt>Current Level</dt><dd>200</dd></div>
+                            <div><dt>Index Number</dt><dd>10341652</dd></div>
+                        </dl>
+                    </aside>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             6. MY INTERESTS
+             ============================================ -->
+        <section class="section interests" id="interests">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <p class="section-tag">My Interests</p>
+                    <h2 class="section-title">Things that <em>inspire</em> me</h2>
+                </div>
+
+                <div class="interests-grid">
+
+                    <div class="interest-card reveal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></svg>
+                        <h3>Technology</h3>
+                        <p>Exploring how tech shapes the way we live and work.</p>
+                    </div>
+
+                    <div class="interest-card reveal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        <h3>Web Development</h3>
+                        <p>Building websites that are clean, fast and friendly.</p>
+                    </div>
+
+                    <div class="interest-card reveal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
+                        <h3>Creativity &amp; Design</h3>
+                        <p>Finding beauty in colour, layout and detail.</p>
+                    </div>
+
+                    <div class="interest-card reveal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        <h3>Learning New Skills</h3>
+                        <p>Staying curious and growing a little every day.</p>
+                    </div>
+
+                    <div class="interest-card reveal">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                        <h3>Digital Innovation</h3>
+                        <p>Imagining smarter solutions for real-world problems.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ============================================
+             7. CONTACT
+             The form is checked by script.js before sending.
+             ============================================ -->
+        <section class="section contact" id="contact">
+            <div class="container">
+
+                <div class="section-header reveal">
+                    <p class="section-tag">Contact</p>
+                    <h2 class="section-title">Let's <em>connect</em></h2>
+                    <p class="section-subtitle">Have a question, an opportunity or just want to say hello? I'd love to hear from you.</p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <!-- Contact details -->
+                    <div class="contact-info reveal">
+                        <div class="contact-item">
+                            <div class="icon-circle icon-circle--sm">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <a href="mailto:ellaklear167@gmail.com">ellaklear167@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="icon-circle icon-circle--sm">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            </div>
+                            <div>
+                                <h3>Phone</h3>
+                                <a href="tel:+233532345611">+233 53 234 5611</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="icon-circle icon-circle--sm">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                            </div>
+                            <div>
+                                <h3>Location</h3>
+                                <p>Accra, Ghana</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact form
+                         script.js checks the fields, then opens the visitor's email
+                         app with the message ready to send to the address in data-email. -->
+                    <form class="contact-form reveal" id="contact-form" action="#" method="post" novalidate data-email="ellaklear167@gmail.com">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" name="name" placeholder="Ella Klear" required>
+                                <span class="error-message" aria-live="polite"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Your Email</label>
+                                <input type="email" id="email" name="email" placeholder="ellaklear167@gmail.com" required>
+                                <span class="error-message" aria-live="polite"></span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" rows="5" maxlength="500" placeholder="Write your message here..." required></textarea>
+                            <span class="char-count" id="char-count">0 / 500</span>
+                            <span class="error-message" aria-live="polite"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                        <p class="form-status" id="form-status" role="status"></p>
+                    </form>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ============================================
+         8. FOOTER
+         ============================================ -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="#home" class="logo logo--light">Emmanuella<span>.</span></a>
+            <p class="footer-name">Gyamfi Emmanuella Afriyie</p>
+            <p class="footer-phrase">&ldquo;Learning, building and growing, one line of code at a time.&rdquo;</p>
+
+            <!-- Social media placeholders: replace # with your real links -->
+            <div class="socials">
+                <a href="#" aria-label="LinkedIn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                </a>
+                <a href="#" aria-label="GitHub">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                </a>
+                <a href="#" aria-label="Instagram">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                </a>
+                <a href="mailto:ellaklear167@gmail.com" aria-label="Email">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </a>
+            </div>
+
+            <!-- The year is kept up to date by script.js -->
+            <p class="copyright">&copy; <span id="year">2026</span> Gyamfi Emmanuella Afriyie. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Back-to-top button: appears after scrolling down (script.js) -->
+    <a href="#home" class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+    </a>
+
+</body>
+</html>
