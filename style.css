@@ -523,9 +523,15 @@ svg {
 
 /* Photo fills the arch when added */
 .profile-frame img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: 50% 100%;
+    /* Zoom in a little so her face fills the arch */
+    transform: scale(1.4);
+    transform-origin: 45% 10%;
 }
 
 /* Initials placeholder */
@@ -566,7 +572,7 @@ svg {
 }
 
 .float-badge--bottom {
-    bottom: 12%;
+    bottom: -2%;
     right: -50px;
     animation-delay: -3s;
 }
